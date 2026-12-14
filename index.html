@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小説の本棚</title>
+<meta name="claude:search" content="書きためた長編小説を一冊ずつ並べた本棚のページ。帝政ドイツ風の黒白赤の帯と羊皮紙の目録カードで、Kaiserreichを資料にした歴史改変小説などを収める。表紙か目録から作品を選ぶと、その小説の目次と本文へ進める。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ground:#23261f;--deep:#15160f;--paper:#e6d9bb;--paper2:#d8c7a0;--ink:#231d14;--mute:#6b5d45;--gold:#c9a95a;--red:#b3141c;--mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;--frak:"UnifrakturMaguntia","Old English Text MT",serif;--sans:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:#ece4d2;font:16px/1.7 var(--sans);overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin-inline:auto}
+.flag{height:18px;background:linear-gradient(#111 0 33.3%,#f4f1ea 33.3% 66.6%,var(--red) 66.6%)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="flag" aria-hidden="true"></div>
+
+<style>
+.top{background:radial-gradient(120% 90% at 50% 0%,#33372c 0%,var(--ground) 55%,var(--deep) 100%);padding-bottom:0}
+.mast{display:grid;justify-items:center;text-align:center;gap:2px;padding-bottom:8px}
+.mast .fr{font:400 clamp(20px,4vw,28px)/1.1 var(--frak);color:var(--gold);letter-spacing:.02em}
+.mast h1{margin:6px 0 0;font:800 clamp(36px,8vw,56px)/1.05 var(--mincho);letter-spacing:.12em;color:#f3ead6}
+.mast p{margin:8px 0 0;color:#b9ae95;font-size:15px}
+.orn{display:flex;align-items:center;gap:12px;width:min(420px,90%);margin:10px auto 0;color:var(--gold)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:currentColor;opacity:.7}
+.orn svg{width:26px;height:26px}
+.shelf{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,28px);min-height:clamp(270px,42vh,390px);padding:32px 4px 0;overflow-x:auto;scroll-snap-type:x mandatory}
+.book{flex:none;scroll-snap-align:center;display:block;width:clamp(160px,32vw,210px);aspect-ratio:2/3;border-radius:3px 7px 7px 3px;position:relative;text-decoration:none;color:var(--gold);box-shadow:inset 12px 0 0 rgba(0,0,0,.35),inset 14px 0 0 rgba(255,255,255,.06),0 16px 30px rgba(0,0,0,.6);transition:transform .2s}
+.book:hover,.book:focus-visible{transform:translateY(-8px)}
+.book .in{position:absolute;inset:12px 10px 12px 22px;border:1px solid rgba(201,169,90,.7);outline:1px solid rgba(201,169,90,.35);outline-offset:3px;padding:16px 10px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.book .fr{font:400 15px/1 var(--frak);opacity:.9}
+.book .y{margin-top:6px;font-size:11px;letter-spacing:.12em;opacity:.8}
+.book b{margin:auto 0;font:800 clamp(30px,6vw,40px)/1.2 var(--mincho);letter-spacing:.12em;color:#ecd9a2}
+.book small{font-size:12px;opacity:.85}
+.book .rib{position:absolute;top:-6px;right:22px;width:14px;height:64px;background:linear-gradient(90deg,#111 0 33.3%,#f4f1ea 33.3% 66.6%,var(--red) 66.6%);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.plank{height:20px;background:linear-gradient(#5b3d26,#3b2716);box-shadow:0 12px 20px rgba(0,0,0,.55)}
+</style>
+<header class="band top"><div class="wrap">
+<div class="mast">
+<span class="fr">Kaiserliche Bücherei</span>
+<h1>小説の本棚</h1>
+<div class="orn" aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M13 2l3 8h8l-6.5 5 2.5 8L13 18l-7 5 2.5-8L2 10h8z" fill="currentColor"/></svg></div>
+<p>もうひとつの帝国の記録を収めた書架</p>
+</div>
+<div class="shelf" id="shelf"></div>
+</div></header>
+<div class="plank" aria-hidden="true"></div>
+
+<style>
+.list h2{margin:0 0 22px;text-align:center;font:700 clamp(22px,4vw,28px)/1.3 var(--mincho);letter-spacing:.2em;color:#f3ead6}
+.list h2 span{display:block;font:400 18px/1 var(--frak);color:var(--gold);letter-spacing:0;margin-bottom:8px}
+.ev{max-width:760px;margin:0 auto 28px;background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);border:3px solid #111;outline:1px solid var(--gold);outline-offset:-8px;box-shadow:0 18px 34px rgba(0,0,0,.5)}
+.ev header{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 20px;background:#16150f;color:#f1e6c8;border-bottom:3px solid var(--red)}
+.ev header b{font:800 clamp(24px,5vw,30px)/1.2 var(--mincho);letter-spacing:.1em}
+.ev header small{color:var(--gold);font-size:13px}
+.ev .bd{padding:18px 22px 22px;display:grid;gap:12px}
+.ev .k{margin:0;color:var(--mute);font-size:14px;letter-spacing:.06em}
+.ev p{margin:0;font:16px/1.85 var(--mincho)}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(35,29,20,.35);border-bottom:1px solid rgba(35,29,20,.35)}
+.rec div{padding:8px 4px;text-align:center}
+.rec div+div{border-left:1px solid rgba(35,29,20,.25)}
+.rec small{display:block;color:var(--mute);font-size:12px}
+.rec b{font:700 18px/1.3 var(--mincho)}
+.rec .done{color:var(--red)}
+.opt{display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 20px;background:linear-gradient(#2b2a22,#15140f);color:#f1e6c8;border:1px solid var(--gold);text-decoration:none;font:700 16px var(--mincho);letter-spacing:.12em}
+.opt:hover{background:linear-gradient(#3a372b,#1d1c15)}
+footer{background:var(--deep);color:#9d927b;font-size:14px;text-align:center}
+footer p{margin:0}
+</style>
+<main class="band list"><div class="wrap">
+<h2><span>Verzeichnis</span>収録目録</h2>
+<div id="list"></div>
+</div></main>
+<footer class="band"><div class="wrap">
+<p>新しい作品は、書き上がるたびにこの書架に加わります。</p>
+</div></footer>
+<div class="flag" aria-hidden="true"></div>
+
+<script>
+{
+const BOOKS=[
+  {href:"rhein/index.html",title:"代署",note:"Kaiserreich小説",fr:"Roman",years:"1936―1945",kick:"一九三六〜四五年、ベルリン",
+   blurb:"暴落の朝から大戦の終わりまで。新人記者パウルと「赤い将軍」シュライヒャー、二つの視点で描く長編。",
+   parts:5,chapters:39,chars:"約13.8万字",status:"完結",bg:"linear-gradient(160deg,#3a1416 0%,#5a1a1d 55%,#2a0e10 100%)"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("shelf").innerHTML=BOOKS.map(b=>`<a class="book" href="${esc(b.href)}" style="background:${b.bg}" aria-label="${esc(b.title)}を読む"><span class="rib"></span><span class="in"><span class="fr">${esc(b.fr)}</span><span class="y">${esc(b.years)}</span><b>${esc(b.title)}</b><small>全${b.chapters}章・${esc(b.status)}</small></span></a>`).join("");
+document.getElementById("list").innerHTML=BOOKS.map(b=>`<article class="ev"><header><b>${esc(b.title)}</b><small>${esc(b.note)}</small></header><div class="bd"><p class="k">${esc(b.kick)}</p><p>${esc(b.blurb)}</p><div class="rec"><div><small>状態</small><b class="done">${esc(b.status)}</b></div><div><small>構成</small><b>全${b.parts}部・${b.chapters}章</b></div><div><small>分量</small><b>${esc(b.chars)}</b></div></div><a class="opt" href="${esc(b.href)}">この記録を読む</a></div></article>`).join("");
+}
+</script>
+</body>
+</html>
