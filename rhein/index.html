@@ -101,6 +101,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset
 .toc .t{font:700 22px/1.35 var(--mincho)}
 .toc .m{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--mute)}
 .toc .go{grid-row:1;grid-column:3;color:var(--red);font-size:20px}
+@media (min-width:1100px){#home>section.band>.wrap{max-width:1100px}.toc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}}
 .pov{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid currentColor;font-size:13px;color:var(--ink)}
 .pov.s{background:var(--red);border-color:var(--red);color:#fff}
 .pblock+.pblock{margin-top:44px}
@@ -184,7 +185,18 @@ footer a{color:var(--red)}
 .pn .nx{text-align:right;grid-column:2}
 .pn a[hidden]{display:none}
 .vmode .pn{max-width:none}
+#side{display:none}
+@media (min-width:900px){.text{padding-inline:0;max-width:34em}.pn{max-width:680px;padding-inline:0}}
+@media (min-width:1240px){#read:not(.vmode) #side{display:block;position:fixed;top:80px;left:max(24px,calc(50% - 620px));width:220px;max-height:calc(100vh - 100px);overflow:auto;font-family:var(--mincho)}
+#side p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+#side ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+#side a{display:block;padding:6px 12px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.45;color:var(--mute);text-decoration:none}
+#side a:hover{color:var(--ink)}
+#side a[aria-current]{color:var(--ink);font-weight:700;border-left-color:var(--red)}
+#side small{display:block;font-size:11px}
+#side .keys{margin-top:14px;font:12px/1.6 var(--sans);color:var(--mute)}}
 </style>
+<nav id="side" aria-label="この部の章"></nav>
 <p class="hint">左へスクロールして読み進めます</p>
 <article class="text" id="text"></article>
 <nav class="pn"><a id="pv" href="#"><small>前の章</small><b></b></a><a id="nx" class="nx" href="#"><small>次の章</small><b></b></a></nav>
@@ -223,7 +235,7 @@ const $=s=>document.getElementById(s);
 let st={};
 try{st=JSON.parse(localStorage.getItem('kr-novel')||'{}')||{}}catch(e){st={}}
 const save=()=>{try{localStorage.setItem('kr-novel',JSON.stringify(st))}catch(e){}};
-if(!st.size)st.size=18;
+if(!st.size)st.size=innerWidth>=1000?19:18;
 let cur=0,resume=false;
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const mins=c=>Math.max(1,Math.round(c.chars/500));
@@ -287,10 +299,13 @@ function openCh(n){
   h.append(h2,sub);text.append(h);
   c.paras.forEach(p=>{
     if(p==='＊')text.append(mk('div','brk','＊'));
-    else if(/^（第.+了）$/.test(p))text.append(mk('p','end',p));
+    else if(/^（(第.+)?了）$/.test(p))text.append(mk('p','end',p));
     else text.append(mk('p',/^[「『]/.test(p)?'q':'',p));
   });
   $('lbl').textContent=c.num+'　'+c.title;
+  {const sd=$('side');sd.replaceChildren(mk('p','',c.part));const ol=mk('ol');
+   D.filter(x=>x.part===c.part).forEach(x=>{const li=mk('li'),a=mk('a');a.href='#ch-'+x.n;a.append(mk('small','',x.num),document.createTextNode(x.title));if(x.n===n)a.setAttribute('aria-current','page');li.append(a);ol.append(li)});
+   sd.append(ol,mk('p','keys','← → キーで前後の章へ'))}
   const pv=D[i-1],nx=D[i+1];
   [['pv',pv],['nx',nx]].forEach(([id,x])=>{const a=$(id);a.hidden=!x;if(x){a.href='#ch-'+x.n;a.querySelector('b').textContent=x.num+'　'+x.title}});
   show('read');applyView();
@@ -311,6 +326,8 @@ function route(){
   else if(h==='cast')show('cast');else show('home');
 }
 addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(read.hidden||vert()||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  const id=e.key==='ArrowRight'?'nx':e.key==='ArrowLeft'?'pv':null;if(!id)return;const a=$(id);if(a.hidden)return;e.preventDefault();location.hash=a.getAttribute('href')});
 $('back').addEventListener('click',()=>{location.hash='';show('home')});
 $('cback').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash=''});
 $('aa').addEventListener('click',()=>{const p=$('panel');p.hidden=!p.hidden;$('aa').setAttribute('aria-expanded',String(!p.hidden))});
