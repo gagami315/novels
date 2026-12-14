@@ -162,6 +162,7 @@ footer a{color:var(--red)}
 .text h2 span{display:block;font-size:.45em;color:var(--red);margin-bottom:.3em}
 .text .sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:13px/1.5 var(--sans);color:var(--mute)}
 .text p{margin:0 0 .35em}
+.text ruby{ruby-align:center}.text rt{font-size:.5em;color:var(--mute);font-family:var(--sans)}
 .text p.q{margin-left:0}
 .text .brk{text-align:center;color:var(--red);margin:1.6em 0;letter-spacing:1em}
 .text .end{text-align:center;color:var(--mute);margin-top:2.4em}
@@ -292,10 +293,17 @@ function openCh(n){
   const h2=mk('h2');h2.append(mk('span','',c.num),document.createTextNode(c.title));
   const sub=mk('div','sub');sub.append(povChip(c),mk('span','',c.dates));
   h.append(h2,sub);text.append(h);
+  const seen=new Set();
+  const NAMES=[];C.groups.forEach(g=>g.people.forEach(q=>{const y=q.ruby&&q.ruby[0][1];if(y)NAMES.push([q.name,y.replace(/[ 　]/g,'')])}));
+  const rubify=(e,s)=>{
+    let hits=[];NAMES.forEach(([nm,y])=>{if(seen.has(nm))return;const k=s.indexOf(nm);if(k>=0)hits.push([k,nm,y])});
+    hits.sort((a,b)=>a[0]-b[0]);let pos=0;
+    hits.forEach(([k,nm,y])=>{if(k<pos||seen.has(nm))return;seen.add(nm);e.append(s.slice(pos,k));const rb=document.createElement('ruby');rb.append(nm);const rt=document.createElement('rt');rt.textContent=y;rb.append(rt);e.append(rb);pos=k+nm.length});
+    e.append(s.slice(pos));return e};
   c.paras.forEach(p=>{
     if(p==='＊')text.append(mk('div','brk','＊'));
     else if(/^（(第.+)?了）$/.test(p))text.append(mk('p','end',p));
-    else text.append(mk('p',/^[「『]/.test(p)?'q':'',p));
+    else text.append(rubify(mk('p',/^[「『]/.test(p)?'q':''),p));
   });
   $('lbl').textContent=c.num+'　'+c.title;
   {const sd=$('side');sd.replaceChildren(mk('p','',c.part));const ol=mk('ol');
