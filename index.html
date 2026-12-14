@@ -41,6 +41,7 @@ a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .book .y{margin-top:6px;font-size:11px;letter-spacing:.12em;opacity:.8}
 .book b{margin:auto 0;font:800 clamp(30px,6vw,40px)/1.2 var(--mincho);letter-spacing:.12em;color:#ecd9a2}
 .book small{font-size:12px;opacity:.85}
+.book b.long{font-size:clamp(19px,3.6vw,24px);letter-spacing:.04em;line-height:1.35}
 .book .rib{position:absolute;top:-6px;right:22px;width:14px;height:64px;background:linear-gradient(90deg,#111 0 33.3%,#f4f1ea 33.3% 66.6%,var(--red) 66.6%);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
 .plank{height:20px;background:linear-gradient(#5b3d26,#3b2716);box-shadow:0 12px 20px rgba(0,0,0,.55)}
 </style>
@@ -90,11 +91,14 @@ footer p{margin:0}
 const BOOKS=[
   {href:"rhein/index.html",title:"代署",note:"Kaiserreich小説",fr:"Roman",years:"1936―1945",kick:"一九三六〜四五年、ベルリン",
    blurb:"暴落の朝から大戦の終わりまで。新人記者パウルと「赤い将軍」シュライヒャー、二つの視点で描く長編。",
-   parts:5,chapters:39,chars:"約13.8万字",status:"完結",bg:"linear-gradient(160deg,#3a1416 0%,#5a1a1d 55%,#2a0e10 100%)"}
+   struct:"全5部・39章",cover:"全39章・完結",chars:"約13.8万字",status:"完結",bg:"linear-gradient(160deg,#3a1416 0%,#5a1a1d 55%,#2a0e10 100%)"},
+  {href:"wil76/index.html",title:"ヴィルヘルム通り七十六番地",ct:"ヴィルヘルム通り|七十六番地",note:"仮題",fr:"Roman",years:"1936―1944",kick:"一九三六〜四四年、ロンドン／ベルリン",
+   blurb:"ロンドンの大使館に着任した若い書記官と、ベルリンの外務長官。言葉で戦争を止めようとした八年を描く、『代署』と同じ世界の外交小説。",
+   struct:"全5部予定・第1章まで",cover:"連載中",chars:"約0.4万字",status:"連載中",bg:"linear-gradient(160deg,#10262b 0%,#1d4a46 55%,#0c1c1f 100%)"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-document.getElementById("shelf").innerHTML=BOOKS.map(b=>`<a class="book" href="${esc(b.href)}" style="background:${b.bg}" aria-label="${esc(b.title)}を読む"><span class="rib"></span><span class="in"><span class="fr">${esc(b.fr)}</span><span class="y">${esc(b.years)}</span><b>${esc(b.title)}</b><small>全${b.chapters}章・${esc(b.status)}</small></span></a>`).join("");
-document.getElementById("list").innerHTML=BOOKS.map(b=>`<article class="ev"><header><b>${esc(b.title)}</b><small>${esc(b.note)}</small></header><div class="bd"><p class="k">${esc(b.kick)}</p><p>${esc(b.blurb)}</p><div class="rec"><div><small>状態</small><b class="done">${esc(b.status)}</b></div><div><small>構成</small><b>全${b.parts}部・${b.chapters}章</b></div><div><small>分量</small><b>${esc(b.chars)}</b></div></div><a class="opt" href="${esc(b.href)}">この記録を読む</a></div></article>`).join("");
+document.getElementById("shelf").innerHTML=BOOKS.map(b=>`<a class="book" href="${esc(b.href)}" style="background:${b.bg}" aria-label="${esc(b.title)}を読む"><span class="rib"></span><span class="in"><span class="fr">${esc(b.fr)}</span><span class="y">${esc(b.years)}</span><b class="${b.title.length>6?"long":""}">${(b.ct||b.title).split("|").map(esc).join("<br>")}</b><small>${esc(b.cover)}</small></span></a>`).join("");
+document.getElementById("list").innerHTML=BOOKS.map(b=>`<article class="ev"><header><b>${esc(b.title)}</b><small>${esc(b.note)}</small></header><div class="bd"><p class="k">${esc(b.kick)}</p><p>${esc(b.blurb)}</p><div class="rec"><div><small>状態</small><b class="${b.status==="完結"?"done":""}">${esc(b.status)}</b></div><div><small>構成</small><b>${esc(b.struct)}</b></div><div><small>分量</small><b>${esc(b.chars)}</b></div></div><a class="opt" href="${esc(b.href)}">この記録を読む</a></div></article>`).join("");
 }
 </script>
 </body>
