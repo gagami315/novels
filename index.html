@@ -92,7 +92,7 @@ const BOOKS=[
   {href:"rhein/index.html",title:"代署",note:"Kaiserreich小説",fr:"Roman",years:"1936―1945",kick:"一九三六〜四五年、ベルリン",
    blurb:"暴落の朝から大戦の終わりまで。新人記者パウルと「赤い将軍」シュライヒャー、二つの視点で描く長編。",
    struct:"全5部・39章",cover:"全39章・完結",chars:"約13.8万字",status:"完結",bg:"linear-gradient(160deg,#3a1416 0%,#5a1a1d 55%,#2a0e10 100%)"},
-  {href:"lanyi/index.html",title:"藍衣",note:"Kaiserreich小説・仮題",fr:"Roman",years:"1936―",kick:"一九三六年〜、貴陽",blurb:"北伐に敗れ、貴州に追われた国民党。黄埔の若い将校たちが秘密結社「藍衣社」を作り、中国の再統一へ向かう。架空の将校・周明遠と滕傑、二つの視点で描く長編。",struct:"全5部・35〜40章予定",cover:"連載中",chars:"約1.9万字",status:"連載中",bg:"linear-gradient(160deg,#101a3a 0%,#1c2f66 55%,#0b1330 100%)"}
+  {href:"lanyi/index.html",title:"藍衣",note:"Kaiserreich小説・仮題",fr:"Roman",years:"1936―",kick:"一九三六年〜、貴陽",blurb:"北伐に敗れ、貴州に追われた国民党。黄埔の若い将校たちが秘密結社「藍衣社」を作り、中国の再統一へ向かう。架空の将校・周明遠と滕傑、二つの視点で描く長編。",struct:"全5部・35〜40章予定",cover:"連載中",chars:"約2.2万字",status:"連載中",bg:"linear-gradient(160deg,#101a3a 0%,#1c2f66 55%,#0b1330 100%)"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("shelf").innerHTML=BOOKS.map(b=>`<a class="book" href="${esc(b.href)}" style="background:${b.bg}" aria-label="${esc(b.title)}を読む"><span class="rib"></span><span class="in"><span class="fr">${esc(b.fr)}</span><span class="y">${esc(b.years)}</span><b class="${b.title.length>6?"long":""}">${(b.ct||b.title).split("|").map(esc).join("<br>")}</b><small>${esc(b.cover)}</small></span></a>`).join("");
