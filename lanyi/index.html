@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>藍衣</title>
+<meta name="claude:search" content="長編小説『藍衣』（仮題）を読むためのサイト。1936年、貴州に追われた国民党の若い将校たちが秘密結社「藍衣社」を作り、中国の再統一へ向かう物語を章ごとに読む。目次から章を選び、横書きと縦書き、文字の大きさを切り替えられる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--ink:light-dark(#161616,#e9e6e0);--mute:light-dark(#62605c,#a29d95);--red:light-dark(#2a4a9a,#93abeb);--line:light-dark(#e4e1dc,#2b2a2e);--soft:light-dark(#f4f2ee,#1b1b1f);--mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--sans:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:820px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:clamp(440px,66vh,640px);background:#0b1020;color:#fff;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .cap{position:absolute;left:0;right:0;bottom:0;padding:120px max(5vw,16px) 28px;background:linear-gradient(rgba(10,9,12,0),rgba(10,9,12,.5) 45%,rgba(10,9,12,.82))}
+.hero .cap .wrap{max-width:1100px}
+.kick{margin:0 0 6px;font:600 14px/1.4 var(--sans);color:#e4cf98}
+.hero h1{margin:0;font:700 clamp(34px,7vw,52px)/1.05 var(--mincho);letter-spacing:.02em}
+.hero h1 small{font-size:.38em;font-weight:400;margin-left:.6em;color:#d9d4cc;letter-spacing:0}
+.lead{margin:12px 0 18px;max-width:34em;font:16px/1.75 var(--mincho);color:#ece8e1}
+.cta{display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 22px;border-radius:999px;background:#b8923e;color:#14130f;font-weight:700;text-decoration:none;border:0}
+.cta span{font-weight:400;opacity:.85;font-size:14px}
+.shelf{position:absolute;top:12px;left:max(5vw,16px);z-index:2;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(10,9,12,.45);color:#fff;text-decoration:none;font-size:14px}
+</style>
+<main id="home">
+<header class="hero">
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b18"/><stop offset=".55" stop-color="#14203d"/><stop offset="1" stop-color="#2b3a5c"/></linearGradient>
+<linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a48"/><stop offset="1" stop-color="#070b16"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+<pattern id="rain" width="60" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path d="M10 0v26M40 40v22M25 70v14" stroke="#b9c6e6" stroke-opacity=".16" stroke-width="1.2"/></pattern>
+<path id="tp" d="M-40 560C220 500 420 590 640 540S1000 470 1240 520"/>
+</defs>
+<rect width="1200" height="600" fill="url(#sky)"/>
+<path d="M0 250 120 190 230 230 340 160 470 220 560 180 700 240 820 170 960 230 1080 180 1200 220V600H0Z" fill="#1a2644" opacity=".8"/>
+<path d="M0 300 90 260 200 290 330 240 450 290 600 250 720 300 860 255 1000 300 1110 265 1200 290V600H0Z" fill="#121b33"/>
+<path d="M0 340H1200V600H0Z" fill="#0c1326"/>
+<g fill="#0a1020">
+<rect x="60" y="300" width="120" height="44"/><path d="M50 302 120 278 190 302Z"/>
+<rect x="210" y="312" width="90" height="32"/><path d="M200 314 255 294 310 314Z"/>
+<rect x="900" y="306" width="110" height="38"/><path d="M890 308 955 284 1020 308Z"/>
+<rect x="1040" y="316" width="120" height="28"/><path d="M1030 318 1100 298 1170 318Z"/>
+</g>
+<g fill="#0a1020">
+<rect x="560" y="188" width="80" height="156"/>
+<path d="M530 196Q600 168 670 196L652 184Q600 160 548 184Z"/><path d="M540 250Q600 226 660 250L646 238Q600 218 554 238Z"/><path d="M528 300Q600 274 672 300L656 288Q600 266 544 288Z"/>
+<path d="M592 160 600 132 608 160Z"/>
+</g>
+<g fill="#ffd98f"><rect x="588" y="204" width="10" height="16"/><rect x="604" y="204" width="10" height="16"/><rect x="588" y="258" width="10" height="16"/><rect x="604" y="310" width="10" height="16"/></g>
+<rect x="330" y="296" width="170" height="48" fill="#0b1122"/><path d="M316 300Q415 270 514 300Z" fill="#0b1122"/>
+<g fill="#ffcf7a"><rect x="344" y="308" width="22" height="20"/><rect x="376" y="308" width="22" height="20"/><rect x="408" y="308" width="22" height="20"/><rect x="440" y="308" width="22" height="20"/><rect x="472" y="308" width="16" height="20"/></g>
+<circle cx="415" cy="318" r="120" fill="url(#glow)"/>
+<path d="M0 344H1200V600H0Z" fill="url(#riv)"/>
+<g opacity=".5"><rect x="344" y="352" width="22" height="70" fill="#ffcf7a" opacity=".35"/><rect x="408" y="352" width="22" height="90" fill="#ffcf7a" opacity=".3"/><rect x="440" y="352" width="22" height="60" fill="#ffcf7a" opacity=".35"/><rect x="590" y="352" width="22" height="110" fill="#ffd98f" opacity=".25"/></g>
+<g stroke="#8ea8e8" stroke-opacity=".18" stroke-width="2"><path d="M80 380h120M300 400h90M700 390h160M950 410h110M520 430h80"/></g>
+<rect width="1200" height="600" fill="url(#rain)"/>
+<use href="#tp" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="34" transform="translate(4 10)"/>
+<use href="#tp" fill="none" stroke="#2c4fa3" stroke-width="30"/>
+<use href="#tp" fill="none" stroke="#7d98d8" stroke-opacity=".35" stroke-width="2" transform="translate(0 -12)"/>
+<text font-family="Shippori Mincho,serif" font-size="16" fill="#e9eefb" dy="5"><textPath href="#tp" startOffset="14">秘密ヲ守ル　──　理由ヲ問ハズ命ニ従フ　──　命モ家族モ友モ惜シマズ　──　決シテ富マズ　決シテ飢ヱズ</textPath></text>
+</svg>
+<a class="shelf" href="../index.html">← 本棚へ</a>
+<div class="cap"><div class="wrap">
+<p class="kick">一九三六年〜、貴陽</p>
+<h1>藍衣<small>仮題・連載中</small></h1>
+<p class="lead">北伐に敗れ、貴州の山あいに追われた国民党。青い布を袖に巻いた黄埔の若い将校たちが、秘密の誓いで結ばれ、中国の再統一へ向かう。架空の将校・周明遠と、結社を率いる滕傑、二つの視点で描く長編。</p>
+<a class="cta" id="go" href="#ch-1">第一章から読む</a>
+</div></div>
+</header>
+
+<style>
+.part{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0 0 6px}
+.part h2{margin:0;font:700 clamp(26px,5vw,34px)/1.2 var(--mincho)}
+.part span{color:var(--mute);font-size:14px}
+.toc{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid var(--line)}
+.toc a{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--line);text-decoration:none}
+.toc a:hover .t{color:var(--red)}
+.toc .n{font:14px/1.3 var(--mincho);color:var(--mute)}
+.toc .t{font:700 22px/1.35 var(--mincho)}
+.toc .m{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--mute)}
+.toc .go{grid-row:1;grid-column:3;color:var(--red);font-size:20px}
+@media (min-width:1100px){#home>section.band>.wrap{max-width:1100px}.toc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px}}
+.pov{display:inline-block;padding:1px 10px;border-radius:999px;border:1px solid currentColor;font-size:13px;color:var(--ink)}
+.pov.s{background:var(--red);border-color:var(--red);color:#fff}
+.pblock+.pblock{margin-top:44px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-weight:600}
+.links a:hover{border-color:var(--red);color:var(--red)}
+.next{margin:34px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.next div{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:14px;padding:12px 4px;border-bottom:1px solid var(--line);color:var(--mute)}
+.next b{font:700 17px/1.4 var(--mincho);color:var(--ink);opacity:.55}
+.next small{font-size:13px}
+.next h3{margin:0 0 4px;font:600 15px/1.4 var(--sans);color:var(--mute)}
+</style>
+<section class="band"><div class="wrap">
+<p class="links"><a href="#cast">登場人物</a></p>
+<div id="parts"></div>
+</div></section>
+
+<style>
+footer{background:var(--soft);font-size:14px;color:var(--mute)}
+footer p{margin:0 0 10px}
+footer a{color:var(--red)}
+</style>
+<footer class="band"><div class="wrap">
+<p>Hearts of Iron IV のMod「Kaiserreich」の日本語ローカライズを資料にした二次創作です。</p>
+</div></footer>
+</main>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:8px;max-width:1100px;margin:auto;padding:0 max(3vw,10px);height:56px}
+.bar .lbl{flex:1;text-align:center;font:600 14px/1.3 var(--mincho);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-width:44px;height:44px;padding:0 10px;border:0;background:none;border-radius:10px;font-size:15px}
+.ib:hover{background:var(--soft)}
+.prog{height:3px;background:var(--red);width:0}
+.panel{position:absolute;right:max(3vw,10px);top:60px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:grid;gap:12px;width:250px}
+.panel[hidden]{display:none}
+.panel label{font-size:13px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{height:44px;border:0;background:none}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fs{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;border:1px solid var(--line);border-radius:10px}
+.fs button{height:44px;border:0;background:none;font-size:18px}
+</style>
+<div id="read" hidden>
+<div class="bar"><div class="in">
+<button class="ib" id="back" aria-label="目次へ">目次</button>
+<div class="lbl" id="lbl"></div>
+<a class="ib" href="#cast" style="display:grid;place-items:center;text-decoration:none">人物</a>
+<button class="ib" id="aa" aria-label="表示設定" aria-expanded="false">Aa</button>
+</div><div class="prog" id="prog"></div>
+<div class="panel" id="panel" hidden>
+<label>文字の向き</label>
+<div class="seg"><button id="mh" aria-pressed="true">横書き</button><button id="mv" aria-pressed="false">縦書き</button></div>
+<label>文字サイズ</label>
+<div class="fs"><button id="fd" aria-label="小さく">−</button><span id="fsv"></span><button id="fi" aria-label="大きく">＋</button></div>
+</div>
+</div>
+
+<style>
+.text{font-family:var(--mincho);line-height:2;max-width:35em;margin:auto;padding:36px max(5vw,18px) 24px}
+.text header{margin:0 0 2.4em}
+.text .pt{margin:0;font-size:.8em;color:var(--mute)}
+.text h2{margin:.3em 0 .5em;font-size:clamp(1.7em,6vw,2.2em);line-height:1.2}
+.text h2 span{display:block;font-size:.45em;color:var(--red);margin-bottom:.3em}
+.text .sub{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font:13px/1.5 var(--sans);color:var(--mute)}
+.text p{margin:0 0 .35em}
+.text p.q{margin-left:0}
+.text .brk{text-align:center;color:var(--red);margin:1.6em 0;letter-spacing:1em}
+.text .end{text-align:center;color:var(--mute);margin-top:2.4em}
+.text.v{writing-mode:vertical-rl;width:100%;max-width:none;height:calc(100dvh - 104px);overflow-x:auto;overflow-y:hidden;padding:28px 20px;margin:0}
+.text.v header{margin:0 0 0 2.4em}
+.text.v .brk{margin:0 1.6em}
+.text.v .end{margin:0 0 0 2.4em}
+.hint{display:none;text-align:center;font-size:13px;color:var(--mute);padding:6px}
+.vmode .hint{display:block}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:35em;margin:0 auto;padding:12px max(5vw,18px) 48px}
+.pn a{display:grid;gap:2px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;text-decoration:none;min-height:64px}
+.pn a:hover{border-color:var(--red)}
+.pn small{font-size:12px;color:var(--mute)}
+.pn b{font:700 16px/1.4 var(--mincho)}
+.pn .nx{text-align:right;grid-column:2}
+.pn a[hidden]{display:none}
+.vmode .pn{max-width:none}
+#side{display:none}
+@media (min-width:900px){.text{padding-inline:0;max-width:34em}.pn{max-width:680px;padding-inline:0}}
+@media (min-width:1240px){#read:not(.vmode) #side{display:block;position:fixed;top:80px;left:max(24px,calc(50% - 620px));width:220px;max-height:calc(100vh - 100px);overflow:auto;font-family:var(--mincho)}
+#side p{margin:0 0 8px;font-size:13px;color:var(--mute)}
+#side ol{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+#side a{display:block;padding:6px 12px;margin-left:-1px;border-left:2px solid transparent;font-size:14px;line-height:1.45;color:var(--mute);text-decoration:none}
+#side a:hover{color:var(--ink)}
+#side a[aria-current]{color:var(--ink);font-weight:700;border-left-color:var(--red)}
+#side small{display:block;font-size:11px}
+#side .keys{margin-top:14px;font:12px/1.6 var(--sans);color:var(--mute)}}
+</style>
+<nav id="side" aria-label="この部の章"></nav>
+<p class="hint">左へスクロールして読み進めます</p>
+<article class="text" id="text"></article>
+<nav class="pn"><a id="pv" href="#"><small>前の章</small><b></b></a><a id="nx" class="nx" href="#"><small>次の章</small><b></b></a></nav>
+</div>
+
+<style>
+#cast .wrap{max-width:1000px}
+#cast h1{font:700 clamp(30px,6vw,42px)/1.1 var(--mincho);margin:10px 0 8px}
+.clead{color:var(--mute);font-size:14px;margin:0 0 8px}
+.cg h2{font:700 21px/1.4 var(--mincho);margin:2em 0 .8em;padding-top:.8em;border-top:1px solid var(--line)}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.cg:first-child .cl{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.cp{padding:16px 18px;border-radius:14px;background:var(--soft)}
+.cp.lead2{padding:20px 22px}
+.cp h3{margin:0;font:700 19px/1.35 var(--mincho)}
+.cp.lead2 h3{font-size:24px}
+.cp .r{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:4px 0 8px;font-size:13px;color:var(--mute)}
+.cp .h{padding:0 8px;border:1px solid var(--red);color:var(--red);border-radius:999px;font-size:12px}
+.cp p{margin:0;font:15.5px/1.85 var(--mincho)}
+</style>
+<div id="cast" hidden>
+<div class="bar"><div class="in"><button class="ib" id="cback">戻る</button><div class="lbl">登場人物</div><a class="ib" href="#" style="display:grid;place-items:center;text-decoration:none">目次</a></div></div>
+<section class="band"><div class="wrap">
+<h1>登場人物</h1>
+<p class="clead" id="clead"></p>
+<div id="cgroups"></div>
+</div></section>
+</div>
+
+<script type="application/json" id="data">[{"n": 1, "num": "第一章", "title": "三度目の晩餐", "pov": "周明遠", "part": "第一部　貴陽", "dates": "1936年1月", "chars": 3088, "paras": ["　貴陽の冬は、雨が骨に染みる。", "　一九三六年一月、私は国民革命軍第一軍の大尉として、この山あいの町で三度目の冬を迎えていた。三度目、と数えるのは、それしか数えるものがなかったからだ。給料は四か月遅れていた。兵の靴は、半分が草鞋だった。中隊の小銃は、三挺に一挺が撃てなかった。", "　それでも私たちは、自分たちを国民革命軍と呼んでいた。", "「大尉。また雲南からです」", "　朝の点呼のあと、伝令の少年が、兵舎の泥だらけの廊下を駆けてきた。手にした紙は雨に濡れて、端から字がにじんでいた。", "　盤県の斥候からの報告だった。滇軍の部隊が、省境の向こうで動いている。数はわからない。大砲を引いていた。荷車の列が、昨日一日、途切れなかった。", "「……唐継尭が、来るか」", "　私が呟くと、少年は不安そうに私の顔を見上げた。十五か、十六だろう。湖南から、北伐の残党と一緒に流れてきた子だった。親の顔は、もう覚えていないと言っていた。", "「来ますか」", "「来るさ。あの男は、二十年、隣の省を食って生きてきた。こっちが腹を空かせているのを、知らないはずがない」", "　私は、報告書を胸の物入れにしまった。", "「司令部へは、私が持っていく。お前は、炊事場へ行って、今日の粥を一杯多くもらってこい。周大尉の命令だと言え」", "　少年は、少しだけ笑って駆けていった。", "＊", "　司令部は、もとは清朝の学政の役所だった建物だった。", "　中庭の石畳は苔で滑り、廊下の柱は朱の塗りが剥げていた。会議室からは、怒鳴り声が漏れていた。いつものことだった。貴州の国民党軍事政権は、毎朝、誰かが誰かを怒鳴りつけることで一日を始めていた。", "「――広州だ。広州を取り戻さなければ、党に未来はない」", "　何応欽将軍の声だった。", "「その前に、雲南が来る」", "　朱培徳将軍の、低い雲南訛りの声が答えた。", "「雲南が来るなら、雲南を取ればいい。足場にはなる」", "「足場、か。私の故郷を、足場と言うのか」", "　私は、扉の前で立ち止まった。中に入るべきではないと思った。報告書は副官に預けて、引き返そうとした。", "　そのとき、肩を叩かれた。", "「周。久しぶりだな」", "　振り返ると、軍服の上に、色の褪せた青い綿入れを羽織った男が立っていた。", "　陸文翰だった。黄埔の第五期で、同じ区隊にいた。北伐のとき、龍潭で一緒に塹壕を掘った。崩壊のあと、福建へ逃げたと聞いていた。", "「生きていたのか」", "「お互いにな」", "　陸は、会議室の扉のほうへ顎をしゃくった。", "「毎朝、あれだ。将軍たちが、どこを取るかで喧嘩をしている。……取るための兵隊が、草鞋を履いているのにな」", "「お前は、どこにいるんだ」", "「第一軍の政治部だ。劉健群さんの下にいる」", "　陸は、声を落とした。", "「周。今夜、空いているか」", "＊", "　店は、南明河の橋のたもとにある、小さな酒楼の二階だった。", "　階段を上がると、酸湯魚の匂いがした。貴州の、酸っぱくて辛い魚の鍋だ。円卓が四つ並んでいて、どの卓にも、黄埔の顔が座っていた。四十人はいただろうか。第一期の古参から、第六期の若い顔まで。将校の軍服の者も、綿入れの者もいた。そして、その半分ほどが、どこかに青いものを身につけていた。襟巻き、腕の布、帽子の紐。", "「今夜が三度目だ」", "　陸が、小声で教えてくれた。", "「一度目は十三人だった。一人が一人ずつ、同期を連れてくる。そういう約束になっている。……俺の一人は、お前だ」", "「なぜ、俺だ」", "「龍潭で、お前は逃げなかった」", "　私が何か言う前に、部屋が静かになった。", "　奥の卓から、一人の男が立ち上がっていた。", "　小柄で、痩せた男だった。三十になったかならないかだろう。丸い眼鏡の奥の目は、よく見ると少しも笑っていなかった。灰青色の中山服を、喉元まできっちりと留めていた。", "「滕傑さんだ」", "　陸が、私の耳元で言った。", "「第四期。江蘇の阜寧の人だ。お前と同郷だな」", "＊", "　滕傑は、杯を持たなかった。", "「同学諸君。今夜は、新しい顔が十五ある。だから、初めから話す」", "　声は大きくなかった。ただ、よく通った。部屋のどの隅にいても、自分に向けて話されているような気がした。", "「九年前、我々は南京の城壁まで行った。そして、そこで崩れた。なぜだ。敵が強かったからか。外国が口を出したからか。左派が裏切ったからか。……どれも本当だ。だが、どれも答えではない」", "　滕傑は、卓の上の鍋を指さした。", "「この魚は、酸い。貴州には塩がないからだ。塩がないから、人は酸いもので味をごまかすことを覚えた。……党も同じだ。革命の塩が尽きたから、我々は酸いものでごまかしている。会議、派閥、役職、給料の遅配。今朝も、司令部で将軍たちが怒鳴りあっていただろう」", "　何人かが、苦笑した。", "「我々に必要なのは、新しい塩だ。党の中の、もう一つの党。会議をしない党。派閥を持たない党。ただ一つの意志に従い、ただ一つの目的のために生きて死ぬ党。……ロシアを見ろ。サヴィンコフは、たった十年で、一度崩れた国を立て直した。ルーマニアを見ろ。若者たちが、自分の手で国を洗っている。……中国にできない理由はない」", "　滕傑は、一度口を閉じた。それから、部屋の入口を見た。", "　そこに、もう一人の男が立っていた。黄埔の顔ではなかった。細面で、書生のような風貌だった。", "「劉健群先生が、何将軍の言葉を持ってきてくださった」", "　劉健群は、会釈もせずに言った。", "「将軍は、ここには来ない。来ないことが、将軍の言葉だ。……諸君は、誰にも命じられていない。そして、誰にも止められていない」", "　部屋の空気が、少しだけ変わった。", "＊", "　誓いは、短かった。", "　秘密を守ること。上の命令に、理由を問わずに従うこと。革命のために、自分の命も、家族も、友も惜しまないこと。決して富まず、決して飢えないこと。", "　滕傑が一句ずつ読み上げ、新しい十五人がそれを繰り返した。", "　友も惜しまないこと。私の口がその言葉を言うとき、一瞬だけ、昆明のことが頭をかすめた。だが、周りの声に押されて、そのまま言い切った。", "　誓いが終わると、滕傑は卓の間を歩いて、新しい一人一人に、青い布の切れ端を渡して回った。掌ほどの、粗い綿の布だった。", "　私の前で、滕傑は立ち止まった。", "「周明遠。塩城だな」", "「……はい」", "「塩の町だ。いい名前だ」", "　滕傑は、初めて少しだけ口元を緩めた。だが、眼鏡の奥の目は、やはり笑っていなかった。", "「龍潭で逃げなかったそうだな。陸から聞いた。……逃げない人間は、少ない。逃げない人間で、しかも考える人間は、もっと少ない」", "　滕傑は、青い布を私の手に握らせた。", "「考えるのは、今夜までにしておけ」", "＊", "　兵舎に戻ったのは、夜半を過ぎていた。", "　雨は、まだ降っていた。私は、沈んだ綿の布団に座って、洋燭に火をつけた。それから、背嚢の底から、一通の手紙を出した。", "　先月、昆明から届いた手紙だった。周りくどい経路で、三か月かかっていた。", "『明遠。昆明は、いい町だよ。空が高い。唐督軍の評判は、君が思っているほど悪くない。少なくともここでは、新聞が勝手に書ける。先生たちが、上海からも北京からも逃げてきて、教えてくれる。……君たちがこの町に来たら、新聞はまた閉じられるのだろうか。そう思うと、君に会いたいのに、来てほしくない。……澄』", "　顧澄は、塩城の同じ路地で育った。私が黄埔へ行った年、あいつは上海の大学へ行った。そして、上海が燃えた年に、昆明へ逃げた。", "　私は、手紙をたたんで、背嚢の底に戻した。", "　それから、青い布を出した。洋燭の火の下で、それは青というより、ほとんど黒く見えた。", "　考えるのは、今夜までにしておけ。", "　私は、その布を左の袖に巻きつけた。結び目を歯で引いて、きつく締めた。", "　洋燭を吹き消すと、雨の音だけが残った。省境の向こうで、滇軍の大砲も、同じ雨に濡れているはずだった。", "（第一章　了）"]}]</script>
+<script type="application/json" id="castdata">{"lead": "物語に登場する主な人々。各人物は、初めて登場したときの立場で紹介する。「史実」とあるのは実在の人物。", "groups": [{"name": "二人の主人公", "people": [{"name": "周明遠", "role": "黄埔第五期・国民革命軍第一軍大尉", "hist": false, "desc": "しゅう めいえん。一九〇八年、江蘇省塩城の生まれ。北伐の崩壊を生き延び、貴州に流れ着いた。"}, {"name": "滕傑", "role": "黄埔第四期", "hist": true, "desc": "とう けつ。江蘇省阜寧の生まれ。黄埔の同窓生を集め、秘密の結社を作ろうとしている。"}]}, {"name": "貴陽の国民党", "people": [{"name": "何応欽", "role": "第一軍司令", "hist": true, "desc": "か おうきん。故・蒋介石委員長の親友。広州への東進を唱える。"}, {"name": "劉健群", "role": "何応欽の秘書", "hist": true, "desc": "りゅう けんぐん。党員は皆、青い服を着るべきだと唱える理論家。"}, {"name": "朱培徳", "role": "第三軍司令", "hist": true, "desc": "しゅ ばいとく。雲南出身の古参の将軍。"}]}, {"name": "昆明", "people": [{"name": "唐継尭", "role": "雲南督軍", "hist": true, "desc": "とう けいぎょう。雲南を二十年治めてきた軍閥。"}, {"name": "顧澄", "role": "学生", "hist": false, "desc": "こ ちょう。周の幼なじみ。昆明の大学で学んでいる。"}]}]}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=s=>document.getElementById(s);
+let st={};
+try{st=JSON.parse(localStorage.getItem('lanyi-novel')||'{}')||{}}catch(e){st={}}
+const save=()=>{try{localStorage.setItem('lanyi-novel',JSON.stringify(st))}catch(e){}};
+if(!st.size)st.size=innerWidth>=1000?19:18;
+let cur=0,resume=false;
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mins=c=>Math.max(1,Math.round(c.chars/500));
+const povChip=c=>{const s=mk('span','pov'+(c.pov==='滕傑'?' s':''),c.pov);return s};
+
+const PARTS=[['第一部　貴陽','一九三六年']];
+const parts=$('parts');
+PARTS.forEach(([name,span])=>{
+  const cs=D.filter(c=>c.part===name);
+  if(!cs.length)return;
+  const b=mk('div','pblock'),h=mk('div','part');h.append(mk('h2','',name),mk('span','',span));
+  const ol=mk('ol','toc');
+  cs.forEach(c=>{
+    const li=mk('li'),a=mk('a');a.href='#ch-'+c.n;
+    const m=mk('span','m');m.append(povChip(c),mk('span','',c.dates),mk('span','',c.chars.toLocaleString()+'字・約'+mins(c)+'分'));
+    a.append(mk('span','n',c.num),mk('span','t',c.title),mk('span','go','→'),m);
+    li.append(a);ol.append(li);
+  });
+  b.append(h,ol);parts.append(b);
+});
+const go=$('go');
+if(st.ch&&D.find(c=>c.n===st.ch)){const c=D.find(x=>x.n===st.ch);go.href='#ch-'+c.n;go.textContent='続きから読む';go.append(mk('span','',c.num+'「'+c.title+'」'));go.addEventListener('click',()=>{resume=true;if(location.hash==='#ch-'+c.n)route()})}
+
+const C=JSON.parse(document.getElementById('castdata').textContent);
+$('clead').textContent=C.lead;
+C.groups.forEach((g,gi)=>{
+  const sec=mk('section','cg');sec.append(mk('h2','',g.name));
+  const l=mk('div','cl');
+  g.people.forEach(p=>{
+    const d=mk('article','cp'+(gi===0?' lead2':''));
+    const r=mk('div','r');if(p.role)r.append(mk('span','',p.role));if(p.hist)r.append(mk('span','h','史実'));
+    d.append(mk('h3','',p.name),r,mk('p','',p.desc));l.append(d);
+  });
+  sec.append(l);$('cgroups').append(sec);
+});
+let view='home';
+const text=$('text'),prog=$('prog'),read=$('read');
+const vert=()=>!!st.vert;
+function ratio(){
+  if(vert()){const m=text.scrollWidth-text.clientWidth;return m>0?Math.abs(text.scrollLeft)/m:0}
+  const m=document.documentElement.scrollHeight-innerHeight;return m>0?scrollY/m:0
+}
+let tick=false;
+function onScroll(){if(read.hidden||tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const r=ratio();prog.style.width=(r*100).toFixed(1)+'%';st.ch=cur;st.pos=r;save()})}
+addEventListener('scroll',onScroll,{passive:true});text.addEventListener('scroll',onScroll,{passive:true});
+function setPos(r){
+  if(vert()){const m=text.scrollWidth-text.clientWidth;text.scrollLeft=-(m*r);scrollTo(0,0)}
+  else{scrollTo(0,(document.documentElement.scrollHeight-innerHeight)*r)}
+}
+function applyView(){
+  text.style.fontSize=st.size+'px';$('fsv').textContent=st.size+'px';
+  text.classList.toggle('v',vert());read.classList.toggle('vmode',vert());
+  $('mh').setAttribute('aria-pressed',String(!vert()));$('mv').setAttribute('aria-pressed',String(vert()));
+}
+function openCh(n){
+  const i=D.findIndex(c=>c.n===n);if(i<0){show('home');return}
+  const c=D[i];cur=n;text.replaceChildren();
+  const h=mk('header');h.append(mk('p','pt',c.part));
+  const h2=mk('h2');h2.append(mk('span','',c.num),document.createTextNode(c.title));
+  const sub=mk('div','sub');sub.append(povChip(c),mk('span','',c.dates));
+  h.append(h2,sub);text.append(h);
+  c.paras.forEach(p=>{
+    if(p==='＊')text.append(mk('div','brk','＊'));
+    else if(/^（(第.+)?了）$/.test(p))text.append(mk('p','end',p));
+    else text.append(mk('p',/^[「『]/.test(p)?'q':'',p));
+  });
+  $('lbl').textContent=c.num+'　'+c.title;
+  {const sd=$('side');sd.replaceChildren(mk('p','',c.part));const ol=mk('ol');
+   D.filter(x=>x.part===c.part).forEach(x=>{const li=mk('li'),a=mk('a');a.href='#ch-'+x.n;a.append(mk('small','',x.num),document.createTextNode(x.title));if(x.n===n)a.setAttribute('aria-current','page');li.append(a);ol.append(li)});
+   sd.append(ol,mk('p','keys','← → キーで前後の章へ'))}
+  const pv=D[i-1],nx=D[i+1];
+  [['pv',pv],['nx',nx]].forEach(([id,x])=>{const a=$(id);a.hidden=!x;if(x){a.href='#ch-'+x.n;a.querySelector('b').textContent=x.num+'　'+x.title}});
+  show('read');applyView();
+  const r=resume&&st.ch===n?st.pos||0:0;resume=false;
+  requestAnimationFrame(()=>{setPos(r);onScroll()});
+  st.ch=n;save();
+}
+function show(v){
+  view=v;
+  ['home','read','cast'].forEach(k=>$(k).hidden=k!==v);
+  $('panel').hidden=true;$('aa').setAttribute('aria-expanded','false');
+  if(v!=='read')scrollTo(0,0);
+}
+function route(){
+  const h=location.hash.slice(1);
+  const m=h.match(/^ch-(\d+)$/);
+  if(m){if(view==='cast'&&+m[1]===st.ch)resume=true;openCh(+m[1])}
+  else if(h==='cast')show('cast');else show('home');
+}
+addEventListener('hashchange',route);
+addEventListener('keydown',e=>{if(read.hidden||vert()||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  const id=e.key==='ArrowRight'?'nx':e.key==='ArrowLeft'?'pv':null;if(!id)return;const a=$(id);if(a.hidden)return;e.preventDefault();location.hash=a.getAttribute('href')});
+$('back').addEventListener('click',()=>{location.hash='';show('home')});
+$('cback').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash=''});
+$('aa').addEventListener('click',()=>{const p=$('panel');p.hidden=!p.hidden;$('aa').setAttribute('aria-expanded',String(!p.hidden))});
+$('mh').addEventListener('click',()=>{const r=ratio();st.vert=false;save();applyView();requestAnimationFrame(()=>setPos(r))});
+$('mv').addEventListener('click',()=>{const r=ratio();st.vert=true;save();applyView();requestAnimationFrame(()=>setPos(r))});
+$('fd').addEventListener('click',()=>{const r=ratio();st.size=Math.max(14,st.size-1);save();applyView();setPos(r)});
+$('fi').addEventListener('click',()=>{const r=ratio();st.size=Math.min(26,st.size+1);save();applyView();setPos(r)});
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
+document.querySelectorAll('.nb table').forEach(t=>{t.classList.add('stack');const w=mk('div','scroll');t.before(w);w.append(t)});
+route();
+}
+</script>
+</body>
+</html>
